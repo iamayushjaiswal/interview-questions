@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, User, Mail, Lock, LogIn, UserPlus, AlertCircle } from 'lucide-react';
+import { getApiUrl } from '../config';
 
 export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
   const [isLoginTab, setIsLoginTab] = useState(true);
@@ -16,7 +17,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
     setError('');
     setLoading(true);
 
-    const endpoint = isLoginTab ? '/api/auth/login' : '/api/auth/register';
+    const endpoint = getApiUrl(isLoginTab ? '/api/auth/login' : '/api/auth/register');
     const payload = isLoginTab ? { email, password } : { name, email, password };
 
     try {

@@ -6,6 +6,7 @@ import QuestionCard from './components/QuestionCard';
 import FlashcardMode from './components/FlashcardMode';
 import AuthModal from './components/AuthModal';
 import UploadModal from './components/UploadModal';
+import { getApiUrl } from './config';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -39,18 +40,18 @@ export default function App() {
     try {
       // 1. Verify User Session if token exists
       if (token) {
-        const userRes = await fetch('/api/auth/me', { headers: authHeaders });
+        const userRes = await fetch(getApiUrl('/api/auth/me'), { headers: authHeaders });
         const userData = await userRes.json();
         if (userData.user) setUser(userData.user);
       }
 
       // 2. Fetch Questions
-      const questionsRes = await fetch('/api/questions');
+      const questionsRes = await fetch(getApiUrl('/api/questions'));
       const questionsData = await questionsRes.json();
       setQuestions(questionsData);
 
       // 3. Fetch User Progress
-      const progressRes = await fetch('/api/progress', { headers: authHeaders });
+      const progressRes = await fetch(getApiUrl('/api/progress'), { headers: authHeaders });
       const progressData = await progressRes.json();
       if (progressData) {
         setCompletedIds(progressData.completed || []);
@@ -86,7 +87,7 @@ export default function App() {
     const authHeaders = token ? { 'Authorization': `Bearer ${token}` } : {};
 
     try {
-      const res = await fetch('/api/progress/toggle', {
+      const res = await fetch(getApiUrl('/api/progress/toggle'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify({ questionId, type: 'completed' })
@@ -114,7 +115,7 @@ export default function App() {
     const authHeaders = token ? { 'Authorization': `Bearer ${token}` } : {};
 
     try {
-      const res = await fetch('/api/progress/toggle', {
+      const res = await fetch(getApiUrl('/api/progress/toggle'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify({ questionId, type: 'bookmarked' })

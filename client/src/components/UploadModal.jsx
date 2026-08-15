@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Upload, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
+import { getApiUrl } from '../config';
 
 export default function UploadModal({ isOpen, onClose, onRefreshQuestions }) {
   const [jsonText, setJsonText] = useState('');
@@ -36,7 +37,7 @@ export default function UploadModal({ isOpen, onClose, onRefreshQuestions }) {
         throw new Error('JSON root must be an array of question objects.');
       }
 
-      const res = await fetch('/api/questions/upload-json', {
+      const res = await fetch(getApiUrl('/api/questions/upload-json'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ questions: parsed })
