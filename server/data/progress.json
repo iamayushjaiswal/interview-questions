@@ -1,0 +1,10 @@
+{
+  "test_user_123": {
+    "completed": [],
+    "bookmarked": []
+  },
+  "guest": {
+    "completed": [],
+    "bookmarked": []
+  }
+}
